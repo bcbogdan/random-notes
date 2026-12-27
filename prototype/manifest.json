@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Random Notes",
+  "version": "0.1.0",
+  "description": "Test capturing a note in a new tab. Wait for Ready before typing. Use sample text only.",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "permissions": ["search", "storage"],
+  "action": { "default_title": "Write a note" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" }
+    }
+  },
+  "background": { "service_worker": "shortcut.js" }
+}

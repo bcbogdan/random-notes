@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Random Notes</title>
+    <style>
+      :root { background: #faf9f5; color: #252a2a; font: 15px/1.5 system-ui, sans-serif; }
+      body { margin: 0 auto; padding: 2rem 6vw; max-width: 46rem; }
+      header, .row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+      h1 { font: italic 600 1.65rem Georgia, serif; margin: 0; }
+      main { margin-top: clamp(2rem, 18vh, 12rem); }
+      textarea { box-sizing: border-box; display: block; width: 100%; margin: .8rem 0; padding: 1.3rem; font: 1.45rem/1.5 Georgia, serif; background: white; color: inherit; border: 1px solid #9a9c92; border-radius: .6rem; resize: vertical; }
+      textarea:focus { outline: 2px solid #22665c; border-color: transparent; }
+      button { color: #175a50; font: inherit; font-weight: 550; padding: .45rem .8rem; background: transparent; border: 1px solid #b8c5c0; border-radius: .5rem; cursor: pointer; }
+      button:hover { background: #e6eee8; }
+      #ready { color: #8d4013; font-weight: 600; }
+      #ready.active, output { color: #175a50; }
+      small, p { color: #555d59; font-size: .88rem; }
+      output { display: block; min-height: 1.5em; margin: .75rem 0; }
+      ul { padding: 0; list-style: none; }
+      li { white-space: pre-wrap; overflow-wrap: anywhere; border-top: 1px solid #d6d9d3; padding: 1rem 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Random Notes</h1>
+      <button id="toggle" aria-expanded="false" aria-controls="inbox">Open notes</button>
+    </header>
+    <main>
+      <div class="row">
+        <label id="ready" for="entry">Wait for the editor</label>
+        <small>Focus prototype · Use sample text only</small>
+      </div>
+      <textarea id="entry" rows="3" placeholder="What do you want to remember?" aria-label="New note" spellcheck="false" autocomplete="off" autofocus></textarea>
+      <div class="row">
+        <small>Enter: <span id="action">save note</span> &nbsp;·&nbsp; Shift+Enter: search web</small>
+        <button id="save">Save note</button>
+      </div>
+      <output id="result"></output>
+      <section id="inbox" hidden>
+        <p>Saved in this Chrome profile until you uninstall the prototype.</p>
+        <ul id="notes"></ul>
+      </section>
+    </main>
+    <script src="capture.js"></script>
+  </body>
+</html>
